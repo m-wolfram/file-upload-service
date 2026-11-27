@@ -23,6 +23,10 @@ def create_app():
     app.register_blueprint(home_page)
 
     app.config.from_object("config.ConfigDefault")
+    secret_key = os.getenv("SECRET_KEY", "")
+    if not secret_key.strip():
+        raise RuntimeError("Set SECRET_KEY in the environment before starting the service.")
+    app.config["SECRET_KEY"] = secret_key
     app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "uploaded_files")
     app.config["DB_PATH"] = os.path.join(app.root_path, "database", "database.db")
     app.config["SSL_CERT_FILE"] = os.path.join(app.root_path, "certs", "fullchain.crt")

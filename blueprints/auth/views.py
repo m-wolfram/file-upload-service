@@ -22,7 +22,7 @@ def log_in():
     elif request.method == "POST":
         username = request.form.get("username", "")
         password = request.form.get("password", "")
-        remember = eval(request.form.get("remember", "False"))
+        remember = request.form.get("remember") == "True"
         next_ = request.args.get("next", "")
 
         db = sqlite3db.get_db()

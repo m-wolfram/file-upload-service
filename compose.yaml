@@ -8,6 +8,7 @@ services:
 
     environment:
       PORT: "${PORT:-5443}"
+      SECRET_KEY: "${SECRET_KEY:?Set SECRET_KEY in .env}"
 
     volumes:
       - ./uploaded_files:/app/uploaded_files

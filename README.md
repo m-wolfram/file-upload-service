@@ -10,18 +10,26 @@ Simple file upload service written in Python.
 
 1. Make sure Docker and Docker Compose are installed.
 2. Clone the repository.
-3. Run the following command from the project root:
+3. Copy `.env.example` to `.env` in the project root. Generate a unique key with the following command and set `SECRET_KEY` in `.env` to that value.
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+4. Start the service.
 
 ```bash
 docker compose up -d
 ```
 
+Docker Compose reads `SECRET_KEY` from `.env`. For direct Python execution, set the same variable in the process environment. Changing the key invalidates existing browser sessions.
+
 The service will run with HTTPS enabled using a self-signed certificate.
 
-4. Open the following address in your browser:
+5. Open the following address in your browser:
 
 ```
-https://<host-ip-or-domain>
+https://<host-ip-or-domain>:5443
 ```
 
 Your browser may display a security warning when using the self-signed certificate. This is expected.
