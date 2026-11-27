@@ -157,22 +157,18 @@ def download_file(unique_file_name):
 
     file_privacy = file_record["privacy"]
 
-    if file_privacy == "Private":
-        if not current_user.is_authenticated or int(file_record["owner_id"]) != current_user.id:
+    if file_privacy == "Public" or file_privacy == "By link":
+        return send_from_directory(current_app.config["UPLOAD_FOLDER"], file_record["unique_file_name"],
+                                   download_name=file_record["original_file_name"])
+    elif file_privacy == "Private":
+        if current_user.is_authenticated:
+            if int(file_record["owner_id"]) == current_user.id:
+                return send_from_directory(current_app.config["UPLOAD_FOLDER"], file_record["unique_file_name"],
+                                           download_name=file_record["original_file_name"])
+            else:
+                abort(403)
+        else:
             abort(403)
-    elif file_privacy not in ("Public", "By link"):
-        abort(403)
-
-    response = send_from_directory(
-        current_app.config["UPLOAD_FOLDER"],
-        file_record["unique_file_name"],
-        download_name=file_record["original_file_name"],
-    )
-    if file_privacy == "Private":
-        response.cache_control.private = True
-        response.cache_control.no_store = True
-    return response
-
 
 
 @file_uploader.route("/public_files/parameters", methods=["GET"])
